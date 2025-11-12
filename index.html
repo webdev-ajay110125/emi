@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan EMI Calculator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <style>
+    #paymentChart {
+      width: 100%;
+      min-height: 300px;
+    }
+
+    .card {
+      margin-bottom: 1rem;
+    }
+
+    .tenure-btn-group .btn {
+      border-radius: 0;
+    }
+
+    .tenure-btn-group .btn:first-child {
+      border-top-left-radius: 0.375rem;
+      border-bottom-left-radius: 0.375rem;
+    }
+
+    .tenure-btn-group .btn:last-child {
+      border-top-right-radius: 0.375rem;
+      border-bottom-right-radius: 0.375rem;
+    }
+  </style>
+</head>
+
+<body class="fw-bold" style="background-color:aquamarine;">
+  <nav>
+    <div class="container nav nav-tabs" id="nav-tab" role="tablist">
+      <button class="nav-link active text-black" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home"
+        type="button" role="tab">Home Loan</button>
+      <button class="nav-link text-black" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile"
+        type="button" role="tab">Personal Loan</button>
+      <button class="nav-link text-black" id="nav-contact-tab" data-bs-toggle="tab" data-bs-target="#nav-contact"
+        type="button" role="tab">Car Loan</button>
+    </div>
+  </nav>
+
+  <h1 class="text-center my-3">EMI CALCULATOR</h1>
+
+  <div class="container tab-content" id="nav-tabContent">
+
+    <!-- HOME LOAN -->
+    <div class="tab-pane fade show active" id="nav-home" role="tabpanel">
+      <div class="mb-3">
+        <label class="form-label">Home Loan Amount</label>
+        <div class="input-group">
+          <input type="text" class="form-control loan-amount" id="homeAmt">
+          <span class="input-group-text">₹</span>
+          <input type="range" class="form-range loan-slider" min="0" max="5000000" step="100000" id="homeAmtRange">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Interest Rate</label>
+        <div class="input-group">
+          <input type="text" class="form-control loan-rate" id="homeRate">
+          <span class="input-group-text">%</span>
+          <input type="range" class="form-range rate-slider" min="1" max="20" step="0.1" id="homeRateRange">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label tenure-label">Loan Tenure (Years)</label>
+        <div class="input-group">
+          <input type="text" class="form-control loan-tenure" id="homeTenure">
+          <div class="btn-group tenure-btn-group" role="group">
+            <button class="btn btn-primary tenure-type active" data-type="year">Yr</button>
+            <button class="btn btn-outline-primary tenure-type" data-type="month">Mo</button>
+          </div>
+        </div>
+        <input type="range" class="form-range tenure-slider" min="1" max="30" step="1" id="homeTenureRange">
+      </div>
+    </div>
+
+    <!-- PERSONAL LOAN -->
+    <div class="tab-pane fade" id="nav-profile" role="tabpanel">
+      <div class="mb-3">
+        <label class="form-label">Personal Loan Amount</label>
+        <div class="input-group">
+          <input type="text" class="form-control loan-amount" id="personalAmt">
+          <span class="input-group-text">₹</span>
+          <input type="range" class="form-range loan-slider" min="0" max="2000000" step="50000" id="personalAmtRange">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Interest Rate</label>
+        <div class="input-group">
+          <input type="text" class="form-control loan-rate" id="personalRate">
+          <span class="input-group-text">%</span>
+          <input type="range" class="form-range rate-slider" min="5" max="25" step="0.1" id="personalRateRange">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label tenure-label">Loan Tenure (Years)</label>
+        <div class="input-group">
+          <input type="text" class="form-control loan-tenure" id="personalTenure">
+          <div class="btn-group tenure-btn-group" role="group">
+            <button class="btn btn-primary tenure-type active" data-type="year">Yr</button>
+            <button class="btn btn-outline-primary tenure-type" data-type="month">Mo</button>
+          </div>
+        </div>
+        <input type="range" class="form-range tenure-slider" min="1" max="10" id="personalTenureRange">
+      </div>
+    </div>
+
+    <!-- CAR LOAN -->
+    <div class="tab-pane fade" id="nav-contact" role="tabpanel">
+      <div class="mb-3">
+        <label class="form-label">Car Loan Amount</label>
+        <div class="input-group">
+          <input type="text" class="form-control loan-amount" id="carAmt">
+          <span class="input-group-text">₹</span>
+          <input type="range" class="form-range loan-slider" min="0" max="3000000" step="100000" id="carAmtRange">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Interest Rate</label>
+        <div class="input-group">
+          <input type="text" class="form-control loan-rate" id="carRate">
+          <span class="input-group-text">%</span>
+          <input type="range" class="form-range rate-slider" min="3" max="15" step="0.1" id="carRateRange">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label tenure-label">Loan Tenure (Years)</label>
+        <div class="input-group">
+          <input type="text" class="form-control loan-tenure" id="carTenure">
+          <div class="btn-group tenure-btn-group" role="group">
+            <button class="btn btn-primary tenure-type active" data-type="year">Yr</button>
+            <button class="btn btn-outline-primary tenure-type" data-type="month">Mo</button>
+          </div>
+        </div>
+        <input type="range" class="form-range tenure-slider" min="1" max="10" id="carTenureRange">
+      </div>
+    </div>
+
+    <!-- EMI RESULT + ECHART -->
+    <div class="row">
+      <div class="col-12 col-md-6">
+        <div class="card p-3 mb-3">
+          <span class="h6">Loan EMI</span>
+          <h4 id="emiValue">₹0</h4>
+        </div>
+        <div class="card p-3 mb-3">
+          <span class="h6">Total Interest Payable</span>
+          <h4 id="totalInterest">₹0</h4>
+        </div>
+        <div class="card p-3 mb-3">
+          <span class="h6">Total Payment (Principal + Interest)</span>
+          <h4 id="totalPayment">₹0</h4>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <div class="card p-3 mb-3">
+          <h6 class="text-center">Break-up of Total Payment</h6>
+          <div id="paymentChart"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let tenureType = "year"; // default
+
+    function bindSlider(inputId, sliderId) {
+      const input = document.getElementById(inputId);
+      const slider = document.getElementById(sliderId);
+      input.value = slider.value;
+      slider.addEventListener('input', () => {
+        input.value = slider.value;
+        calculateEMI();
+      });
+      input.addEventListener('input', () => {
+        const val = Number(input.value);
+        if (!isNaN(val) && val >= slider.min && val <= slider.max) {
+          slider.value = val;
+          calculateEMI();
+        }
+      });
+    }
+
+    // Bind all sliders
+    bindSlider('homeAmt', 'homeAmtRange');
+    bindSlider('homeRate', 'homeRateRange');
+    bindSlider('homeTenure', 'homeTenureRange');
+    bindSlider('personalAmt', 'personalAmtRange');
+    bindSlider('personalRate', 'personalRateRange');
+    bindSlider('personalTenure', 'personalTenureRange');
+    bindSlider('carAmt', 'carAmtRange');
+    bindSlider('carRate', 'carRateRange');
+    bindSlider('carTenure', 'carTenureRange');
+
+    const chartDom = document.getElementById('paymentChart');
+    const paymentChart = echarts.init(chartDom);
+
+    function updateChart(principal, interest) {
+      const option = {
+        tooltip: { trigger: 'item', formatter: '{b}: {d}%' },
+        legend: { bottom: '0%', left: 'center' },
+        series: [{
+          name: 'Payment Break-up',
+          type: 'pie',
+          radius: '60%',
+          data: [
+            { value: principal, name: 'Principal Loan Amount', itemStyle: { color: '#007bff' } },
+            { value: interest, name: 'Total Interest', itemStyle: { color: '#dc3545' } }
+          ],
+          label: { formatter: '{b}: {d}%', fontWeight: 'bold' }
+        }]
+      };
+      paymentChart.setOption(option);
+    }
+
+    function calculateEMI() {
+      const activeTab = document.querySelector('.tab-pane.active');
+      const amountInput = activeTab.querySelector('.loan-amount');
+      const rateInput = activeTab.querySelector('.loan-rate');
+      const tenureInput = activeTab.querySelector('.loan-tenure');
+
+      const loanAmount = parseFloat(amountInput.value);
+      const annualRate = parseFloat(rateInput.value);
+      let tenureVal = parseFloat(tenureInput.value);
+
+      if (!loanAmount || !annualRate || !tenureVal) {
+        document.getElementById('emiValue').textContent = "₹0";
+        document.getElementById('totalInterest').textContent = "₹0";
+        document.getElementById('totalPayment').textContent = "₹0";
+        updateChart(0, 0);
+        return;
+      }
+
+      const tenureMonths = tenureType === "year" ? tenureVal * 12 : tenureVal;
+      const monthlyRate = annualRate / 12 / 100;
+
+      const emi = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, tenureMonths)) /
+        (Math.pow(1 + monthlyRate, tenureMonths) - 1);
+
+      const totalPayment = emi * tenureMonths;
+      const totalInterest = totalPayment - loanAmount;
+
+      document.getElementById('emiValue').textContent = "₹" + emi.toFixed(2);
+      document.getElementById('totalInterest').textContent = "₹" + totalInterest.toFixed(2);
+      document.getElementById('totalPayment').textContent = "₹" + totalPayment.toFixed(2);
+
+      updateChart(loanAmount, totalInterest);
+    }
+
+    // Yr / Mo toggle (value converts)
+    document.querySelectorAll('.tenure-btn-group').forEach(group => {
+      const yearBtn = group.querySelector('[data-type="year"]');
+      const monthBtn = group.querySelector('[data-type="month"]');
+      const label = group.closest('.mb-3').querySelector('.tenure-label');
+      const input = group.closest('.input-group').querySelector('.loan-tenure');
+      const slider = group.closest('.mb-3').querySelector('.tenure-slider');
+
+      yearBtn.addEventListener('click', () => {
+        if (tenureType !== "year") {
+          tenureType = "year";
+          const val = parseFloat(input.value) || 0;
+          input.value = (val / 12).toFixed(1);
+          slider.value = input.value;
+          label.textContent = "Loan Tenure (Years)";
+          yearBtn.classList.add('btn-primary');
+          yearBtn.classList.remove('btn-outline-primary');
+          monthBtn.classList.remove('btn-primary');
+          monthBtn.classList.add('btn-outline-primary');
+          calculateEMI();
+        }
+      });
+
+      monthBtn.addEventListener('click', () => {
+        if (tenureType !== "month") {
+          tenureType = "month";
+          const val = parseFloat(input.value) || 0;
+          input.value = Math.round(val * 12);
+          slider.value = input.value;
+          label.textContent = "Loan Tenure (Months)";
+          monthBtn.classList.add('btn-primary');
+          monthBtn.classList.remove('btn-outline-primary');
+          yearBtn.classList.remove('btn-primary');
+          yearBtn.classList.add('btn-outline-primary');
+          calculateEMI();
+        }
+      });
+    });
+
+    document.querySelectorAll('.nav-link').forEach(tab => {
+      tab.addEventListener('shown.bs.tab', calculateEMI);
+    });
+
+    window.addEventListener('resize', () => paymentChart.resize());
+    calculateEMI();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+
+</html>
